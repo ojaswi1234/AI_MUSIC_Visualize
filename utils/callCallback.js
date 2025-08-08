@@ -1,0 +1,18 @@
+import React from 'react';
+
+export default function callCallback(promise, callback){
+
+    if(callback){
+        promise
+        .then((result) => {
+            callback(undefined, result);
+            return result;
+        })
+    .catch((error) => {
+        callback(error);
+        throw error;
+    });
+
+    }
+    return promise;
+}
